@@ -362,7 +362,7 @@ GameObject:
   - component: {fileID: 60425744}
   m_Layer: 5
   m_Name: UI
-  m_TagString: Untagged
+  m_TagString: UI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2220,6 +2220,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f6ca335d11cfd9ce38cb0cd1ee3b4615, type: 3}
+--- !u!1 &731335282 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6982942975426152512, guid: 1d68f5d37fc780a368f0cc24c68e95ff, type: 3}
+  m_PrefabInstance: {fileID: 1048011757778461216}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &739391924
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4520,6 +4525,7 @@ MonoBehaviour:
   witch: {fileID: 866184337}
   witchParticleSystem: {fileID: 287743412}
   UI: {fileID: 60425744}
+  settings: {fileID: 731335282}
   characterLight: {fileID: 446973692}
   mousePrefab: {fileID: 551146880755633758, guid: 92d228e408f99adff9febd11df9312f8, type: 3}
   globalLight: {fileID: 619394801}
@@ -5733,11 +5739,31 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2292503710366904290, guid: 1d68f5d37fc780a368f0cc24c68e95ff, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2292503710366904290, guid: 1d68f5d37fc780a368f0cc24c68e95ff, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2292503710366904290, guid: 1d68f5d37fc780a368f0cc24c68e95ff, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3404878007373194704, guid: 1d68f5d37fc780a368f0cc24c68e95ff, type: 3}
       propertyPath: m_AnchorMax.x
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3404878007373194704, guid: 1d68f5d37fc780a368f0cc24c68e95ff, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4395912776361523984, guid: 1d68f5d37fc780a368f0cc24c68e95ff, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4395912776361523984, guid: 1d68f5d37fc780a368f0cc24c68e95ff, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
       objectReference: {fileID: 0}
@@ -5821,6 +5847,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5973993759750544317, guid: 1d68f5d37fc780a368f0cc24c68e95ff, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5973993759750544317, guid: 1d68f5d37fc780a368f0cc24c68e95ff, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5973993759750544317, guid: 1d68f5d37fc780a368f0cc24c68e95ff, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6982942975426152512, guid: 1d68f5d37fc780a368f0cc24c68e95ff, type: 3}
       propertyPath: m_Name
       value: Settings
@@ -5828,6 +5866,14 @@ PrefabInstance:
     - target: {fileID: 6982942975426152512, guid: 1d68f5d37fc780a368f0cc24c68e95ff, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7495032391744796426, guid: 1d68f5d37fc780a368f0cc24c68e95ff, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7495032391744796426, guid: 1d68f5d37fc780a368f0cc24c68e95ff, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

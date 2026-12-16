@@ -30,6 +30,7 @@ namespace IntoTheWoods {
         }
 
         private void LoadScene() {
+            Debug.Log("Should load");
             SceneManager.LoadScene("MainScene");
         }
     }

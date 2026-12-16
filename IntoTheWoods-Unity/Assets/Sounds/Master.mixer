@@ -110,8 +110,12 @@ AudioMixerController:
   m_EnableSuspend: 1
   m_UpdateMode: 0
   m_ExposedParameters:
+  - guid: c4ae18285e50916f6b1299dc4b2c50d0
+    name: EnvironmentVolume
   - guid: ca6790702bc7d3cca924fbb86eddedb9
-    name: Volume
+    name: MasterVolume
+  - guid: 3492b54f9e917d6cab2573128494d4f7
+    name: CharacterSFXVolume
   m_AudioMixerGroupViews:
   - guids:
     - e972cc41a05a7d67d8a859be4bf5c827
@@ -136,7 +140,6 @@ AudioMixerGroupController:
   m_AudioMixer: {fileID: 24100000}
   m_GroupID: e972cc41a05a7d67d8a859be4bf5c827
   m_Children:
-  - {fileID: -5242084353947312686}
   - {fileID: 7257511541143234827}
   - {fileID: 3818022945473251179}
   m_Volume: ca6790702bc7d3cca924fbb86eddedb9
@@ -318,6 +321,7 @@ AudioMixerGroupController:
   m_AudioMixer: {fileID: 24100000}
   m_GroupID: 1b2d3bed1b81b7aed9cb7eadf234d34b
   m_Children:
+  - {fileID: -5242084353947312686}
   - {fileID: 7535576982245974955}
   - {fileID: -6934239090548234247}
   - {fileID: 4587468769979549926}

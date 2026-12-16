@@ -4,6 +4,7 @@ using IntoTheWoods.Characters;
 using IntoTheWoods.Helpers;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace IntoTheWoods {
     public class GameState {
@@ -20,6 +21,10 @@ namespace IntoTheWoods {
         public bool gretelChosen;
         public Walker haenselWalker;
         public Walker gretelWalker;
+        
+        public GameObject settings;
+        public UIDocument UI;
+        public bool menuActive = false;
 
         private bool _kidsAreSafe;
         [ShowInInspector]
@@ -55,6 +60,7 @@ namespace IntoTheWoods {
             gameWon = false;
             _kidsAreSafe = false;
             _shadowKidsStates.Clear();
+            menuActive = false;
         }
 
         public void InitializeScreens(List<Screen> screens) {

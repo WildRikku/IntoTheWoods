@@ -109,7 +109,7 @@ namespace IntoTheWoods.Characters {
 
         private void Update() {
             if (IsWalking) {
-                if (GameState.Instance.kidsAreDoomed && isKid) {
+                if (GameState.Instance.menuActive || GameState.Instance.kidsAreDoomed && isKid) {
                     StopWalking();
                     return;
                 }

@@ -321,7 +321,7 @@ GameObject:
   - component: {fileID: 663318099}
   - component: {fileID: 663318098}
   m_Layer: 5
-  m_Name: HaenselStart (1)
+  m_Name: HaenselStartPortrait
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -604,9 +604,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48c3dc30ef3af0270903742c037b9e4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttons
-  Haensel: {fileID: 2043839065}
-  Gretel: {fileID: 1037403161}
-  targetScene: 
+  haensel: {fileID: 2043839065}
+  gretel: {fileID: 1037403161}
 --- !u!114 &970986567
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -785,6 +784,12 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 1090891251256641795, guid: fa5dd313f262423df94c2988b46ffbf2, type: 3}
+    - {fileID: 3730804150541734275, guid: fa5dd313f262423df94c2988b46ffbf2, type: 3}
+    - {fileID: 8129867181876260553, guid: fa5dd313f262423df94c2988b46ffbf2, type: 3}
+    - {fileID: 8183368108420630205, guid: fa5dd313f262423df94c2988b46ffbf2, type: 3}
+    - {fileID: 4154314227143524305, guid: fa5dd313f262423df94c2988b46ffbf2, type: 3}
+    - {fileID: 7806941658064587924, guid: fa5dd313f262423df94c2988b46ffbf2, type: 3}
+    - {fileID: 573566466147978130, guid: fa5dd313f262423df94c2988b46ffbf2, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fa5dd313f262423df94c2988b46ffbf2, type: 3}

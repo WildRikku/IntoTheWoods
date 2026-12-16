@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
 using Vector2 = UnityEngine.Vector2;
 
 // ReSharper disable Unity.PreferNonAllocApi
@@ -65,7 +66,7 @@ namespace IntoTheWoods.Characters {
         }
 
         public void OnChangeLane(InputAction.CallbackContext context) {
-            if (!_walker.IsBusy() && !_character.IsBusy() && _walker.CanTransfer && context.started && !GameState.Instance.kidsAreDoomed) {
+            if (!GameState.Instance.menuActive && !_walker.IsBusy() && !_character.IsBusy() && _walker.CanTransfer && context.started && !GameState.Instance.kidsAreDoomed) {
                 // grab input
                 Vector2 inputVector = DigitizeMovement(context.ReadValue<Vector2>());
                 if (inputVector.y == 0) {
@@ -77,7 +78,7 @@ namespace IntoTheWoods.Characters {
         }
 
         public void OnUseNet(InputAction.CallbackContext context) {
-            if (context.started && _character.inventory.hasNet && !GameState.Instance.kidsAreDoomed) {
+            if (!GameState.Instance.menuActive && context.started && _character.inventory.hasNet && !GameState.Instance.kidsAreDoomed) {
                 RaycastHit2D hit = Physics2D.CircleCast(transform.position, 2.5f, Vector2.down, 0.5f, LayerMask.GetMask("Falcon"));
                 if (!hit) {
                     Debug.Log("no hit");
@@ -110,8 +111,14 @@ namespace IntoTheWoods.Characters {
         }
 
         public void OnMenu(InputAction.CallbackContext context) {
-            if (context.performed) {
-                GoToMainMenu();
+            if (context.started) {
+                GameState.Instance.menuActive = !GameState.Instance.menuActive;
+                Time.timeScale = GameState.Instance.menuActive ? 0 : 1; // Pause actions
+                GameState.Instance.UI.rootVisualElement.style.visibility = !GameState.Instance.menuActive ? Visibility.Visible:Visibility.Hidden;
+                GameState.Instance.settings.SetActive(GameState.Instance.menuActive);
+                if (GameState.Instance.gameOver) {
+                    GoToMainMenu();
+                }
             }
         }
 
