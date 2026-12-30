@@ -65,10 +65,19 @@ namespace IntoTheWoods {
             _currentScreen = StartScreen;
         }
 
+        /// <summary>
+        /// Get screen the player is currently on
+        /// </summary>
+        /// <returns></returns>
         public Screen GetScreen() {
             return _screens[_currentScreen];
         }
 
+        /// <summary>
+        /// Get any screen
+        /// </summary>
+        /// <param name="index"></param>
+        /// <returns></returns>
         public Screen GetScreen(int index) {
             return _screens[index];
         }

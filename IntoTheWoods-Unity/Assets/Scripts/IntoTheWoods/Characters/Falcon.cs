@@ -237,6 +237,9 @@ namespace IntoTheWoods.Characters {
         [Serializable]
         public class ReturnBaseState : MoveState {
             protected Vector2 _FlyingDirection;
+            /// <summary>
+            /// stores if Falcon has left the screen the kids are on
+            /// </summary>
             protected bool _HasLeftScreen;
             protected float _TimeOutOfSight;
 
