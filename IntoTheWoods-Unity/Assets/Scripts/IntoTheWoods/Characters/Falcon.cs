@@ -607,6 +607,9 @@ namespace IntoTheWoods.Characters {
                                                 Done = () => {
                                                     print("respawn falcon");
                                                     transform.position = RespawnPoint;
+                                                    Vector3 scale = transform.localScale;
+                                                    scale.x = 1;
+                                                    transform.localScale = scale;
                                                     subFalcon.SetActive(true);
                                                     // run through starting animation off-screen. kinda dumb but simple
                                                     animator.SetBool(Started, true);
