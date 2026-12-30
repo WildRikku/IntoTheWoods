@@ -11,6 +11,7 @@ TagManager:
   - Obstacle
   - Haensel
   - Gretel
+  - UI
   layers:
   - Default
   - TransparentFX

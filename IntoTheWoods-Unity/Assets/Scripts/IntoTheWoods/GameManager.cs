@@ -27,6 +27,7 @@ namespace IntoTheWoods {
         [SerializeField] private Witch witch;
         [SerializeField] private GameObject witchParticleSystem;
         [SerializeField] private UIDocument UI;
+        [SerializeField] private GameObject settings;
         [SerializeField] private Light2D characterLight;
         [SerializeField] private GameObject mousePrefab;
         [SerializeField] private Light2D globalLight;
@@ -78,6 +79,10 @@ namespace IntoTheWoods {
 
             Assert.IsNotNull(UI);
             UI.rootVisualElement.dataSource = inventory;
+            
+            GameState.Instance.UI = UI;
+            Assert.IsNotNull(settings);
+            GameState.Instance.settings = settings;
         }
 
         private void OnEnable() {

@@ -1,5 +1,19 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!244 &-8821180449783656448
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: da21e314647a8fe91a2b4460e4c99afa
+  m_EffectName: Attenuation
+  m_MixLevel: c6853be1b6e0a2545996cd66c22c4758
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!243 &-6934239090548234247
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -110,8 +124,12 @@ AudioMixerController:
   m_EnableSuspend: 1
   m_UpdateMode: 0
   m_ExposedParameters:
+  - guid: c4ae18285e50916f6b1299dc4b2c50d0
+    name: EnvironmentVolume
   - guid: ca6790702bc7d3cca924fbb86eddedb9
-    name: Volume
+    name: MasterVolume
+  - guid: 3492b54f9e917d6cab2573128494d4f7
+    name: CharacterSFXVolume
   m_AudioMixerGroupViews:
   - guids:
     - e972cc41a05a7d67d8a859be4bf5c827
@@ -123,6 +141,7 @@ AudioMixerController:
     - 39e9161fd2cc2edb1a3c4394f1bce0a2
     - ac12b8ad568e75cc0837ebc61546720b
     - e8eb16bf94f9a1e17a12aed81a771f1c
+    - 4e4631e74ef856b21a074cfd1e18f7a7
     name: View
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
@@ -136,9 +155,9 @@ AudioMixerGroupController:
   m_AudioMixer: {fileID: 24100000}
   m_GroupID: e972cc41a05a7d67d8a859be4bf5c827
   m_Children:
-  - {fileID: -5242084353947312686}
   - {fileID: 7257511541143234827}
   - {fileID: 3818022945473251179}
+  - {fileID: 1147117903147426158}
   m_Volume: ca6790702bc7d3cca924fbb86eddedb9
   m_Pitch: 7246e27dc9a41d0fe8f690184e3a55ce
   m_Send: 00000000000000000000000000000000
@@ -188,6 +207,25 @@ AudioMixerEffectController:
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
+--- !u!243 &1147117903147426158
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UI
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: 4e4631e74ef856b21a074cfd1e18f7a7
+  m_Children: []
+  m_Volume: e0efeaf90b853b89fb27e04669788f2e
+  m_Pitch: 94b4e4a0864ea380a92f0bf1dc202593
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: -8821180449783656448}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
 --- !u!243 &1464768810076696906
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -318,6 +356,7 @@ AudioMixerGroupController:
   m_AudioMixer: {fileID: 24100000}
   m_GroupID: 1b2d3bed1b81b7aed9cb7eadf234d34b
   m_Children:
+  - {fileID: -5242084353947312686}
   - {fileID: 7535576982245974955}
   - {fileID: -6934239090548234247}
   - {fileID: 4587468769979549926}
