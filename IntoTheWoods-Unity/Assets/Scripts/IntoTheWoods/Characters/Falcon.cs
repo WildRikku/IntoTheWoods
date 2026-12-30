@@ -652,7 +652,7 @@ namespace IntoTheWoods.Characters {
                 mouseKill.Play();
             }
             yield return new WaitForSeconds(0);
-            Destroy(_currentMouse.gameObject, 0);
+            _currentMouse.Reset();
             _currentMouse = null;
         }
     }
