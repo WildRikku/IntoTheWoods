@@ -20,7 +20,9 @@ namespace IntoTheWoods.Characters {
         public bool _moving;
         private Action _afterEatingAction;
         public bool mouseActive;
-        
+        private Vector3 _originalPosition;
+        private Vector3 _originalScale;
+
         //Sounds
         public AudioSource footsteps;
         public AudioSource munch;
@@ -29,6 +31,8 @@ namespace IntoTheWoods.Characters {
             Assert.IsNotNull(head);
             Assert.IsNotNull(animator);
             Assert.IsNotNull(animatorSignal);
+            _originalPosition = transform.position;
+            _originalScale = transform.localScale;
         }
 
         private void OnEnable() {
@@ -86,6 +90,15 @@ namespace IntoTheWoods.Characters {
             animator.SetBool(Running, true);
             footsteps.Play();
             _afterEatingAction = afterEating;
+        }
+
+        public void Reset() {
+            actualMouse.SetActive(false);
+            transform.position = _originalPosition;
+            transform.localScale = _originalScale;
+            animator.ResetControllerState();
+            _moving = false;
+            mouseActive = false;
         }
     }
 }
