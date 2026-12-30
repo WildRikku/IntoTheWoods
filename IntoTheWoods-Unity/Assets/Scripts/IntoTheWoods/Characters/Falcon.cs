@@ -492,6 +492,14 @@ namespace IntoTheWoods.Characters {
             }
         }
 
+        public void Reset() {
+            currentState = new IdleSittingState() {
+                animator = animator
+            };
+            _currentMouse = null;
+            _trackingWalker = false;
+        }
+
         private void OnStartingAnimationEnded() {
             Flying = true;
         }

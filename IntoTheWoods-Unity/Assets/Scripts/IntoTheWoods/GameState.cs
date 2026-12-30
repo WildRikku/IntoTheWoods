@@ -8,7 +8,7 @@ using UnityEngine.UIElements;
 
 namespace IntoTheWoods {
     public class GameState {
-        public const int StartScreen = 4;
+        public const int StartScreen = 5; // CONFIG: Adjust when adding or removing screens left of kids position
         [ShowInInspector] private List<Screen> _screens = new();
         /// <summary>
         /// The screen currently shown by the camera. This is always the screen with the player-controlled character.
@@ -21,7 +21,7 @@ namespace IntoTheWoods {
         public bool gretelChosen;
         public Walker haenselWalker;
         public Walker gretelWalker;
-        
+
         public GameObject settings;
         public UIDocument UI;
         public bool menuActive = false;
