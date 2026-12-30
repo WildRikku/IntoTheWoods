@@ -469,13 +469,18 @@ namespace IntoTheWoods.Characters {
             if (currentState is MoveState moveState) {
                 stateDone = moveState.UpdateState(this, out Vector3 deltaPos);
                 transform.position += deltaPos;
-                switch (GameState.Instance.GetScreen(currentScreen).CheckPositionSimple(transform.position)) {
-                    case Screen.ScreenEdgeResult.LeavingLeft:
-                        currentScreen--;
-                        break;
-                    case Screen.ScreenEdgeResult.LeavingRight:
-                        currentScreen++;
-                        break;
+                // currentScreen can be -1 if we left the game area;
+                // e.g. if ReturnBaseState caused the Falcon to fly longer than there was space
+                // that is not a problem, but we cannot get any screen in that case
+                if (currentScreen != -1) {
+                    switch (GameState.Instance.GetScreen(currentScreen).CheckPositionSimple(transform.position)) {
+                        case Screen.ScreenEdgeResult.LeavingLeft:
+                            currentScreen--;
+                            break;
+                        case Screen.ScreenEdgeResult.LeavingRight:
+                            currentScreen++;
+                            break;
+                    }
                 }
             }
             else if (currentState is PassiveState passiveState) {
