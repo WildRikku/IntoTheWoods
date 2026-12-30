@@ -16,15 +16,24 @@ namespace IntoTheWoods.Characters {
         private Character _character;
         private @InputSystem_Actions _wrapper;
 
-        private void Start() {
-            // init controls
-            _wrapper = new();
+        private void Awake() {
+            _wrapper ??= new();
+        }
+
+        private void OnEnable() {
             _wrapper.PrimaryPlayer.AddCallbacks(this);
             _wrapper.Enable();
+        }
 
+        private void Start() {
             // get components dynamically since PlayerController is instantiated at runtime
             _walker = GetComponent<Walker>();
             _character = GetComponent<Character>();
+        }
+
+        private void OnDisable() {
+            _wrapper.PrimaryPlayer.RemoveCallbacks(this);
+            _wrapper.Disable();
         }
 
         public void OnMove(InputAction.CallbackContext context) {
