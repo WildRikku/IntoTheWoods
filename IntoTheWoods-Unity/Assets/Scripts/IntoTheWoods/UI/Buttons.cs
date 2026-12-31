@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
@@ -12,6 +13,8 @@ namespace IntoTheWoods {
         public GameObject gretel;
         public AudioSource _audioSource;
         public GameObject settings;
+        public GameObject firstElementSettings;
+        public GameObject firstElementMainMenu;
         
         // internal setup fields
         private @InputSystem_Actions _wrapper;
@@ -41,17 +44,25 @@ namespace IntoTheWoods {
         public void OnMenu(InputAction.CallbackContext context) {
             if (context.started) {
                 settings.gameObject.SetActive(!settings.gameObject.activeSelf);
+                if (settings.gameObject.activeSelf) {
+                    EventSystem.current.SetSelectedGameObject(firstElementSettings);
+                }
+                else {
+                    EventSystem.current.SetSelectedGameObject(firstElementMainMenu);
+                }
             }
         }
         
         public void OpenSettings() {
             playSound();
             settings.gameObject.SetActive(true);
+            EventSystem.current.SetSelectedGameObject(firstElementSettings);
         }
 
         public void BackToMenu() {
             playSound();
             settings.gameObject.SetActive(false);
+            EventSystem.current.SetSelectedGameObject(firstElementMainMenu);
         }
 
         public void HaenselPlayer() {

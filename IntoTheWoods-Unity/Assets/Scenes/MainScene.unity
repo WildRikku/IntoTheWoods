@@ -10988,6 +10988,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 731335283}
   m_SourcePrefab: {fileID: 100100000, guid: 1d68f5d37fc780a368f0cc24c68e95ff, type: 3}
+--- !u!1 &1048011757778461217 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5341822622251100393, guid: 1d68f5d37fc780a368f0cc24c68e95ff, type: 3}
+  m_PrefabInstance: {fileID: 1048011757778461216}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2045081208093140437
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11189,6 +11194,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7297396906311958344, guid: fa5dd313f262423df94c2988b46ffbf2, type: 3}
+      propertyPath: m_FirstSelected
+      value: 
+      objectReference: {fileID: 1048011757778461217}
     - target: {fileID: 7541678977570089201, guid: fa5dd313f262423df94c2988b46ffbf2, type: 3}
       propertyPath: m_Name
       value: Setup
