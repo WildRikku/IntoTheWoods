@@ -43,8 +43,8 @@ namespace IntoTheWoods.Characters {
                 ProcessMoving(context);
             }
 
-            if (_character.IsBusy() || GameState.Instance.kidsAreDoomed) {
-                // throwing, picking up, or game is over
+            if (GameState.Instance.menuActive || _character.IsBusy() || GameState.Instance.kidsAreDoomed) {
+                // in settings menu, throwing, picking up, or game is over
                 return;
             }
 
@@ -112,7 +112,7 @@ namespace IntoTheWoods.Characters {
         }
 
         public void OnClick(InputAction.CallbackContext context) {
-            if (!GameState.Instance.gameOver || !context.performed) {
+            if (GameState.Instance.menuActive || !GameState.Instance.gameOver || !context.performed) {
                 return;
             }
 
@@ -123,7 +123,7 @@ namespace IntoTheWoods.Characters {
             if (context.started) {
                 GameState.Instance.menuActive = !GameState.Instance.menuActive;
                 Time.timeScale = GameState.Instance.menuActive ? 0 : 1; // Pause actions
-                GameState.Instance.UI.rootVisualElement.style.visibility = !GameState.Instance.menuActive ? Visibility.Visible:Visibility.Hidden;
+                GameState.Instance.UI.rootVisualElement.style.visibility = !GameState.Instance.menuActive ? Visibility.Visible : Visibility.Hidden;
                 GameState.Instance.settings.SetActive(GameState.Instance.menuActive);
                 if (GameState.Instance.gameOver) {
                     GoToMainMenu();
