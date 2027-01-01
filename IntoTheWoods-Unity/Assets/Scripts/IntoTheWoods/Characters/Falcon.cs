@@ -382,11 +382,11 @@ namespace IntoTheWoods.Characters {
         [Serializable]
         public class TellWitchState : ReturnBaseState {
             public TellWitchState(Falcon falcon) : base(falcon) {
-                _TimeOutOfSightMax = 7; // the kids have to walk at least 2 screens of 7.11 m at 1.7 m/s, that takes 8.4 s
+                _TimeOutOfSightMax = 7; // CONFIG: the kids have to walk at least 2 screens of 7.11 m at 1.7 m/s, that takes 8.4 s
             }
 
             public override MoveState Enter(Falcon falcon) {
-                _FlyingDirection = new(1, 0); // towards with house
+                _FlyingDirection = new(1, 0); // towards witch house
                 Vector3 scale = falcon.transform.localScale;
                 scale.x = -1; // make Falcon look the right way
                 falcon.transform.localScale = scale;
@@ -399,8 +399,8 @@ namespace IntoTheWoods.Characters {
                 // Then override out value to be able to override speed
                 deltaPos = new(falcon.speed * 2 * Time.deltaTime * _FlyingDirection.x, 0);
 
-                return timeUp;
-                // TODO: Also fulfull condition when the witch hut was reached before the time was up. It's dangerous being close to the witch!
+                // Also fulfill condition when the witch hut was reached before the time was up. It's dangerous being close to the witch!
+                return timeUp || falcon.transform.position.x > 100.5f; // CONFIG: Witch house position 100.5
             }
 
             public override void Exit() {
