@@ -9707,6 +9707,7 @@ MonoBehaviour:
   - {fileID: -7913056528821008676, guid: ab30f67a610fe92f4b7b5206dbe6ddaa, type: 3}
   - {fileID: -867521919203057319, guid: ab30f67a610fe92f4b7b5206dbe6ddaa, type: 3}
   hasNet: 0
+  hasAssembledNet: 0
 --- !u!114 &1727744964
 MonoBehaviour:
   m_ObjectHideFlags: 0
