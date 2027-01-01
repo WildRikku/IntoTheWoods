@@ -10,6 +10,8 @@ using UnityEngine.UIElements;
 
 namespace IntoTheWoods {
     public class Inventory : MonoBehaviour {
+        public const int StoneCountForNet = 4; // CONFIG: Win condition - how many stones required to get assembled net
+
         private List<Collectible> _stones;
         [SerializeField] private List<Sprite> breadSprites;
         [SerializeField] private List<Sprite> stoneSprites;
@@ -50,9 +52,10 @@ namespace IntoTheWoods {
         }
 
         public bool TryAssembleNet() {
-            if (_stones.Count >= 4 && hasNet) {
+            if (_stones.Count >= StoneCountForNet && hasNet) {
                 _stones.Clear();
                 hasAssembledNet = true;
+                netSprites.RemoveAt(0);
                 return true;
             }
             return false;
