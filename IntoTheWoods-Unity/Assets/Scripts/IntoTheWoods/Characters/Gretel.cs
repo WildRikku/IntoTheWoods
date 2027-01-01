@@ -18,7 +18,7 @@ namespace IntoTheWoods.Characters {
         private AnimatorSignal _animatorSignal;
 
         // interactions
-        private Dictionary<int, GameObject> _nearbyCollectibles;
+        private Dictionary<int, Collectible> _nearbyCollectibles;
 
         private void Awake() {
             _wrapper = new();
@@ -58,23 +58,20 @@ namespace IntoTheWoods.Characters {
 
         public void OnPickup(InputAction.CallbackContext context) {
             if (!GameState.Instance.menuActive && !walker.IsTransfering && _nearbyCollectibles.Count > 0 && context.performed && !GameState.Instance.kidsAreDoomed) {
-                walker.StopWalking();
+                walker.StopWalking(); // TODO: If Gretel is follower, walking will start again immediately
                 // animation resets itself
                 // animation also triggers the actual pickup via event
-                foreach (var collectible in _nearbyCollectibles.Values) { // TODO geht das schöner?
-                    if (collectible.gameObject.name == "CollectibleNet") {
-                        animator.SetBool(PickupNet, true);
-                    }
-                    else {
-                        animator.SetBool(Pickup, true);
-                    }
+                foreach (Collectible collectible in _nearbyCollectibles.Values) {
+                    animator.SetBool(collectible is NetCollectible ? PickupNet : Pickup, true);
                 }
             }
         }
 
         private void OnCollectibleDetected(Collider2D obj) {
-            _nearbyCollectibles.TryAdd(obj.gameObject.GetInstanceID(), obj.gameObject);
-            // Debug.Log($"Hello {obj.gameObject.name}");
+            Collectible c = obj.GetComponent<Collectible>();
+            if (c != null) {
+                _nearbyCollectibles.TryAdd(obj.gameObject.GetInstanceID(), c);
+            }
         }
 
         private void OnCollectibleLost(Collider2D obj) {
@@ -83,14 +80,9 @@ namespace IntoTheWoods.Characters {
         }
 
         private void OnAnimationEnded() {
-            foreach ((int _, GameObject value) in _nearbyCollectibles) {
-                Collectible c = value.GetComponent<Collectible>();
-                if (c == null) {
-                    continue;
-                }
-
-                c.PickUp();
-                inventory.AddCollectible(c);
+            foreach ((int _, Collectible value) in _nearbyCollectibles) {
+                value.PickUp();
+                inventory.AddCollectible(value);
             }
 
             _nearbyCollectibles.Clear();
