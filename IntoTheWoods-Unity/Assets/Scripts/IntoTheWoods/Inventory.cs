@@ -13,6 +13,7 @@ namespace IntoTheWoods {
         private List<Collectible> _stones;
         [SerializeField] private List<Sprite> breadSprites;
         [SerializeField] private List<Sprite> stoneSprites;
+        [SerializeField] private List<Sprite> netSprites;
 
         [CreateProperty]
         // ReSharper disable once MemberCanBePrivate.Global - used in UI

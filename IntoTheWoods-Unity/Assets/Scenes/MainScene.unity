@@ -9712,6 +9712,9 @@ MonoBehaviour:
   - {fileID: -6561814019891611672, guid: 62cb19bada323aaa6bfa10a9756afff6, type: 3}
   - {fileID: 5475166737216776937, guid: 62cb19bada323aaa6bfa10a9756afff6, type: 3}
   - {fileID: -2693916250688638604, guid: 62cb19bada323aaa6bfa10a9756afff6, type: 3}
+  netSprites:
+  - {fileID: -7913056528821008676, guid: ab30f67a610fe92f4b7b5206dbe6ddaa, type: 3}
+  - {fileID: -867521919203057319, guid: ab30f67a610fe92f4b7b5206dbe6ddaa, type: 3}
   hasNet: 0
 --- !u!114 &1727744964
 MonoBehaviour:

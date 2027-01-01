@@ -15,9 +15,10 @@
                             <ui:DataBinding property="style.visibility" data-source-path="HasStones" binding-mode="ToTarget"/>
                         </Bindings>
                     </ui:Image>
-                    <ui:Image data-source-type="IntoTheWoods.Inventory, Assembly-CSharp" name="net" source="project://database/Assets/Sprites/collectible_net.png?fileID=8182877775693398744&amp;guid=6f11d44c974ac763a8eed6e945cccbe5&amp;type=3#Hexenhaus_layer5_net_0" style="scale: 1.75 1.75; margin-left: 5px; padding-left: 0; width: 100%; height: 100%; min-width: 100%; min-height: 100%; max-width: 100%; max-height: 100%; margin-right: 5px; padding-right: 0; margin-top: 20px; visibility: hidden;">
+                    <ui:Image data-source-type="IntoTheWoods.Inventory, Assembly-CSharp" name="net" source="project://database/Assets/Sprites/netze.png?fileID=-7913056528821008676&amp;guid=ab30f67a610fe92f4b7b5206dbe6ddaa&amp;type=3#netz_plain" style="scale: 1.75 1.75; margin-left: 5px; padding-left: 0; width: 100%; height: 100%; min-width: 100%; min-height: 100%; max-width: 100%; max-height: 100%; margin-right: 5px; padding-right: 0; margin-top: 20px; visibility: hidden;">
                         <Bindings>
                             <ui:DataBinding property="style.visibility" data-source-path="HasNet" binding-mode="ToTarget"/>
+                            <ui:DataBinding property="source" data-source-path="netSprites[0]" binding-mode="ToTarget"/>
                         </Bindings>
                     </ui:Image>
                 </ui:GroupBox>
