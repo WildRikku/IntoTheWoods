@@ -38,6 +38,7 @@ namespace IntoTheWoods.Characters {
 
         // states
         [ShowInInspector] public bool IsWalking { get; private set; }
+        public bool walkingBlocked;
         [ShowInInspector] private Vector2 _walkingDirection;
         [ShowInInspector] private readonly Dictionary<int, Collider2D> _inTransferZones = new();
 
@@ -193,6 +194,10 @@ namespace IntoTheWoods.Characters {
         /// <param name="moveVector">digitized movement direction</param>
         /// <param name="doNotFlip">Hack for witch, which is oriented the other way</param>
         public void ActivateWalking(Vector2 moveVector, bool doNotFlip = false) {
+            if (walkingBlocked) {
+                return;
+            }
+
             if (Mathf.Approximately(moveVector.x, _blockedDirection.x)) {
                 return;
             }
@@ -240,10 +245,18 @@ namespace IntoTheWoods.Characters {
             Transfering?.Invoke(inputVector);
         }
 
-        public void StopWalking() {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="forceWait">If true, sets <see cref="walkingBlocked"/>,
+        /// which will prevent a following walker from walking again unless it is reset.</param>
+        public void StopWalking(bool forceWait = false) {
             IsWalking = false;
             _animator.SetBool(Walking, false);
             _footstepController.StopWalking();
+            if (forceWait) {
+                walkingBlocked = true;
+            }
         }
 
         public bool IsBusy() {

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Assertions;
@@ -42,6 +43,7 @@ namespace IntoTheWoods.Characters {
 
             if (_animatorSignal != null) {
                 _animatorSignal.AnimationEnded += OnAnimationEnded;
+                _animatorSignal.AnimationSignal += OnAnimationSignal;
             }
         }
 
@@ -53,12 +55,13 @@ namespace IntoTheWoods.Characters {
 
             if (_animatorSignal != null) {
                 _animatorSignal.AnimationEnded -= OnAnimationEnded;
+                _animatorSignal.AnimationSignal -= OnAnimationSignal;
             }
         }
 
         public void OnPickup(InputAction.CallbackContext context) {
             if (!GameState.Instance.menuActive && !walker.IsTransfering && _nearbyCollectibles.Count > 0 && context.performed && !GameState.Instance.kidsAreDoomed) {
-                walker.StopWalking(); // TODO: If Gretel is follower, walking will start again immediately
+                walker.StopWalking(true);
                 // animation resets itself
                 // animation also triggers the actual pickup via event
                 foreach (Collectible collectible in _nearbyCollectibles.Values) {
@@ -77,6 +80,12 @@ namespace IntoTheWoods.Characters {
         private void OnCollectibleLost(Collider2D obj) {
             _nearbyCollectibles.Remove(obj.gameObject.GetInstanceID());
             // Debug.Log($"Bye {obj.gameObject.name}");
+        }
+
+        private void OnAnimationSignal(string obj) {
+            // TODO: This works because only the animation end signals use this method
+            // needs cleanup once the methods are unified
+            walker.walkingBlocked = false;
         }
 
         private void OnAnimationEnded() {
