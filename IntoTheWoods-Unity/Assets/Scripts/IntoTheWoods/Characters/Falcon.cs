@@ -492,12 +492,21 @@ namespace IntoTheWoods.Characters {
             }
         }
 
-        public void Reset() {
+        /// <summary>
+        /// Reset falcon to <see cref="IdleSittingState"/> except if it was captured. 
+        /// </summary>
+        /// <returns>True if successful, false if captured.</returns>
+        public bool ResetToIdle() {
+            if (currentState is CapturedState) {
+                return false;
+            }
+
             currentState = new IdleSittingState() {
                 animator = animator
             };
             _currentMouse = null;
             _trackingWalker = false;
+            return true;
         }
 
         private void OnStartingAnimationEnded() {
@@ -637,8 +646,8 @@ namespace IntoTheWoods.Characters {
             }.Enter(this);
         }
 
-        public bool TryCapture(int stoneCount) {
-            if (currentState is OnFloorState && stoneCount >= 4) {
+        public bool TryCapture() {
+            if (currentState is OnFloorState) {
                 currentState = new CapturedState();
                 animator.SetBool(Captured, true);
                 return true;

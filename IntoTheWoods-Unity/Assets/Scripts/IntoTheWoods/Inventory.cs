@@ -19,7 +19,7 @@ namespace IntoTheWoods {
         public int BreadCount { get; private set; } = 4;
 
         public bool hasNet;
-        [field: ShowInInspector] public int StonesOnNet { get; private set; }
+        public bool hasAssembledNet;
 
         private void Awake() {
             _stones = new();
@@ -45,6 +45,15 @@ namespace IntoTheWoods {
                 return true;
             }
 
+            return false;
+        }
+
+        public bool TryAssembleNet() {
+            if (_stones.Count >= 4 && hasNet) {
+                _stones.Clear();
+                hasAssembledNet = true;
+                return true;
+            }
             return false;
         }
 

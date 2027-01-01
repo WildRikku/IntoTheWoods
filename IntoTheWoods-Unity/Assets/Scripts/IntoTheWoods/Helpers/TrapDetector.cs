@@ -15,7 +15,9 @@ public class TrapDetector : MonoBehaviour {
     }
 
     private void OnDisable() {
-        falconParticleSystem.GetComponent<ParticleSystemEndedNotifier>().ParticleSystemDone -= OnParticleSystemDone;
+        if (falconParticleSystem != null) {
+            falconParticleSystem.GetComponent<ParticleSystemEndedNotifier>().ParticleSystemDone -= OnParticleSystemDone;
+        }
     }
 
     private void OnParticleSystemDone() {
@@ -28,10 +30,11 @@ public class TrapDetector : MonoBehaviour {
         }
 
         wasTriggered = true;
-        falcon.Reset();
-        subFalcon.SetActive(false);
-        falcon.transform.position = spawnPosition.position;
-        falcon.transform.localScale = spawnPosition.localScale;
-        falconParticleSystem.SetActive(true);
+        if (falcon.ResetToIdle()) {
+            subFalcon.SetActive(false);
+            falcon.transform.position = spawnPosition.position;
+            falcon.transform.localScale = spawnPosition.localScale;
+            falconParticleSystem.SetActive(true);
+        }
     }
 }

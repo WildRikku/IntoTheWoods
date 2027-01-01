@@ -15,6 +15,7 @@ namespace IntoTheWoods.Characters {
         // internal setup fields
         private Walker _walker;
         private Character _character;
+        private Animator _animator;
         private @InputSystem_Actions _wrapper;
 
         private void Awake() {
@@ -30,6 +31,7 @@ namespace IntoTheWoods.Characters {
             // get components dynamically since PlayerController is instantiated at runtime
             _walker = GetComponent<Walker>();
             _character = GetComponent<Character>();
+            _animator = GetComponentInChildren<Animator>();
         }
 
         private void OnDisable() {
@@ -87,7 +89,13 @@ namespace IntoTheWoods.Characters {
         }
 
         public void OnUseNet(InputAction.CallbackContext context) {
-            if (!GameState.Instance.menuActive && context.started && _character.inventory.hasNet && !GameState.Instance.kidsAreDoomed) {
+            if (GameState.Instance.menuActive || _walker.IsTransfering || !context.performed || GameState.Instance.kidsAreDoomed) {
+                return;
+            }
+            if (_character.inventory.hasAssembledNet) {
+                _walker.StopWalking();
+                _animator.SetBool(Character.ThrowingNet, true);
+
                 RaycastHit2D hit = Physics2D.CircleCast(transform.position, 2.5f, Vector2.down, 0.5f, LayerMask.GetMask("Falcon"));
                 if (!hit) {
                     Debug.Log("no hit");
@@ -98,7 +106,7 @@ namespace IntoTheWoods.Characters {
                     falcon = hit.collider.GetComponentInParent<Falcon>();
                 }
                 if (falcon != null) {
-                    if (falcon.TryCapture(_character.inventory.StonesOnNet)) {
+                    if (falcon.TryCapture()) {
                         Debug.Log("gotcha falcon");
                     }
                     else {
@@ -108,6 +116,10 @@ namespace IntoTheWoods.Characters {
                 else {
                     Debug.Log("no falcon " + hit.collider.gameObject.name);
                 }
+            }
+            else if (_character.inventory.hasNet) {
+                // assemble net
+                _character.inventory.TryAssembleNet();
             }
         }
 
