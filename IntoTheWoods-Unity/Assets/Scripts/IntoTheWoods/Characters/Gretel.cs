@@ -7,6 +7,7 @@ namespace IntoTheWoods.Characters {
     public class Gretel : Character, InputSystem_Actions.IGretelActions {
         // Cached property indices for animator for efficiency
         private static readonly int Pickup = Animator.StringToHash("pickup");
+        private static readonly int PickupNet = Animator.StringToHash("pickupnet");
 
         // setup fields
         [SerializeField] private Animator animator;
@@ -60,7 +61,14 @@ namespace IntoTheWoods.Characters {
                 walker.StopWalking();
                 // animation resets itself
                 // animation also triggers the actual pickup via event
-                animator.SetBool(Pickup, true);
+                foreach (var collectible in _nearbyCollectibles.Values) { // TODO geht das schöner?
+                    if (collectible.gameObject.name == "CollectibleNet") {
+                        animator.SetBool(PickupNet, true);
+                    }
+                    else {
+                        animator.SetBool(Pickup, true);
+                    }
+                }
             }
         }
 
@@ -89,7 +97,7 @@ namespace IntoTheWoods.Characters {
         }
 
         public override bool IsBusy() {
-            return animator.GetBool(Pickup);
+            return animator.GetBool(Pickup) || animator.GetBool(PickupNet) || animator.GetBool(PickupNet);
         }
     }
 }
