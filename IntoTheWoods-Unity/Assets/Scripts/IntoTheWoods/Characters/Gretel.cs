@@ -98,7 +98,7 @@ namespace IntoTheWoods.Characters {
         }
 
         public override bool IsBusy() {
-            return animator.GetBool(Pickup) || animator.GetBool(PickupNet) || animator.GetBool(PickupNet);
+            return animator.GetBool(Pickup) || animator.GetBool(PickupNet) || animator.GetBool(ThrowingNet);
         }
     }
 }

@@ -29,7 +29,7 @@ namespace IntoTheWoods.Characters {
         }
 
         public override bool IsBusy() {
-            return animator.GetBool(ThrowingBread);
+            return animator.GetBool(ThrowingBread) || animator.GetBool(ThrowingNet);
         }
     }
 }
